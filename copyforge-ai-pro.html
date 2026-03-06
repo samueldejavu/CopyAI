@@ -1,0 +1,2916 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CopyForge AI - Plataforma de IA Especializada em Copywriting de Alta Conversão</title>
+    <meta name="description" content="Crie copies que vendem com inteligência artificial treinada em +1000 páginas de vendas de alto faturamento. VSL, anúncios, e-mails e lançamentos completos em minutos.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0B0B0B;
+            --purple: #7B3FE4;
+            --blue: #3A8DFF;
+            --white: #FFFFFF;
+            --gray: #8B8B8B;
+            --dark-bg: #0F0F0F;
+            --card-bg: #1A1A1A;
+            --success: #10B981;
+            --warning: #F59E0B;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(11, 11, 11, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--purple), var(--blue));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-nav {
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(123, 63, 228, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 5% 4rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(123, 63, 228, 0.15) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: rgba(123, 63, 228, 0.2);
+            border: 1px solid var(--purple);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease 0.2s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--white), var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeIn 1s ease 0.4s backwards;
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 1s ease 0.6s backwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeIn 1s ease 0.8s backwards;
+        }
+
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(123, 63, 228, 0.5);
+        }
+
+        .btn-secondary {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--purple);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(123, 63, 228, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 1s ease 1s backwards;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Live Demo */
+        .live-demo {
+            margin-top: 4rem;
+            position: relative;
+            animation: fadeIn 1s ease 1.2s backwards;
+        }
+
+        .demo-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: linear-gradient(90deg, var(--purple), var(--blue));
+            opacity: 0.1;
+        }
+
+        .demo-header {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .demo-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gray);
+        }
+
+        .demo-content {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 2rem;
+            min-height: 400px;
+        }
+
+        .demo-input-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo-input-row input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .demo-output {
+            background: rgba(123, 63, 228, 0.05);
+            border: 1px solid rgba(123, 63, 228, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Sections */
+        .section {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--white), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Problem Cards */
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .problem-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--purple), var(--blue));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .problem-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--purple);
+            box-shadow: 0 10px 30px rgba(123, 63, 228, 0.3);
+        }
+
+        .problem-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .problem-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .problem-card p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, var(--card-bg), rgba(123, 63, 228, 0.05));
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(123, 63, 228, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover::after {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--purple);
+            box-shadow: 0 15px 40px rgba(123, 63, 228, 0.4);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .feature-list li {
+            color: var(--gray);
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .feature-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--purple);
+            font-weight: bold;
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            font-family: 'Outfit', sans-serif;
+            position: relative;
+        }
+
+        .step-number::after {
+            content: '';
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            border: 2px solid var(--purple);
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0; }
+        }
+
+        .step h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .step p {
+            color: var(--gray);
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .comparison-column {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-column.manual {
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .comparison-column.ai {
+            border-color: var(--purple);
+            background: linear-gradient(145deg, var(--card-bg), rgba(123, 63, 228, 0.05));
+        }
+
+        .comparison-column h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .comparison-column ul {
+            list-style: none;
+        }
+
+        .comparison-column ul li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--gray);
+        }
+
+        .comparison-column.manual ul li::before {
+            content: '❌';
+            position: absolute;
+            left: 0;
+        }
+
+        .comparison-column.ai ul li::before {
+            content: '✅';
+            position: absolute;
+            left: 0;
+        }
+
+        /* Before/After */
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .ba-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ba-card.before {
+            opacity: 0.7;
+        }
+
+        .ba-card.after {
+            border-color: var(--purple);
+            background: linear-gradient(145deg, var(--card-bg), rgba(123, 63, 228, 0.05));
+        }
+
+        .ba-label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ba-content {
+            color: var(--gray);
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .ba-stats {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 2rem;
+        }
+
+        .ba-stat {
+            text-align: center;
+        }
+
+        .ba-stat-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .ba-stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 4rem;
+            color: var(--purple);
+            opacity: 0.3;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .testimonial-content {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .testimonial-result {
+            margin-top: 1rem;
+            padding: 0.8rem 1.2rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            color: var(--success);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--purple);
+            background: linear-gradient(145deg, var(--card-bg), rgba(123, 63, 228, 0.1));
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'MAIS POPULAR';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(123, 63, 228, 0.4);
+        }
+
+        .plan-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .plan-price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price span {
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .plan-features li {
+            padding: 0.8rem 0;
+            color: var(--gray);
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--purple);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Generator Page */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .generator-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .generator-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--purple);
+            background: rgba(123, 63, 228, 0.1);
+            box-shadow: 0 0 20px rgba(123, 63, 228, 0.3);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .copy-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .copy-type {
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .copy-type:hover {
+            border-color: var(--purple);
+            background: rgba(123, 63, 228, 0.1);
+        }
+
+        .copy-type.selected {
+            border-color: var(--purple);
+            background: linear-gradient(135deg, rgba(123, 63, 228, 0.2), rgba(58, 141, 255, 0.2));
+        }
+
+        .output-area {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 300px;
+            display: none;
+        }
+
+        .output-area.active {
+            display: block;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--purple);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            padding: 4rem 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 6rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--purple);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid,
+            .problems-grid,
+            .pricing-grid,
+            .comparison-table,
+            .before-after {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .stats-bar {
+                gap: 2rem;
+            }
+        }
+
+        /* Animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">CopyForge AI</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('features')">Funcionalidades</a></li>
+                <li><a href="#" onclick="showPage('demo')">Demo</a></li>
+                <li><a href="#" onclick="showPage('generator')">Gerador</a></li>
+                <li><a href="#" onclick="showPage('templates')">Templates</a></li>
+                <li><a href="#" onclick="showPage('cases')">Casos de Uso</a></li>
+                <li><a href="#" onclick="showPage('pricing')">Planos</a></li>
+                <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+                <li><button class="btn-nav" onclick="showPage('login')">Entrar</button></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="grid-bg"></div>
+            <div class="hero-content">
+                <div class="badge">🚀 IA treinada com +1.000 copies de lançamentos milionários</div>
+                <h1>Crie Copies de Alta Conversão em Minutos, Não em Dias</h1>
+                <p class="subtitle">A única plataforma de IA especializada em copywriting para infoprodutos que entende funis, lançamentos e marketing digital como um profissional experiente.</p>
+                <div class="cta-buttons">
+                    <button class="btn-primary" onclick="showPage('generator')">Gerar Minha Primeira Copy Grátis</button>
+                    <button class="btn-secondary" onclick="showPage('demo')">Ver Demonstração</button>
+                </div>
+
+                <!-- Stats Bar -->
+                <div class="stats-bar">
+                    <div class="stat">
+                        <div class="stat-number">+5.000</div>
+                        <div class="stat-label">Copies Geradas</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">300%</div>
+                        <div class="stat-label">Aumento Médio em Conversão</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">< 2 min</div>
+                        <div class="stat-label">Para Criar Uma Copy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Tipos de Copy</div>
+                    </div>
+                </div>
+
+                <!-- Live Demo Preview -->
+                <div class="live-demo">
+                    <div class="demo-container">
+                        <div class="demo-header">
+                            <div class="demo-dot"></div>
+                            <div class="demo-dot"></div>
+                            <div class="demo-dot"></div>
+                        </div>
+                        <div class="demo-content">
+                            <div class="demo-input-row">
+                                <input type="text" placeholder="Produto: Método Emagrecimento Acelerado" value="Método Emagrecimento Acelerado" readonly>
+                            </div>
+                            <div class="demo-input-row">
+                                <input type="text" placeholder="Tipo: Script de VSL" value="Script de VSL" readonly>
+                            </div>
+                            <div class="demo-output">
+                                <strong style="color: var(--white);">IA gerando copy...</strong><br><br>
+                                "Se você está assistindo este vídeo agora, é porque você está CANSADO de tentar emagrecer sem resultados concretos...<br><br>
+                                E o que vou revelar nos próximos minutos vai mudar completamente a forma como você pensa sobre emagrecimento...<br><br>
+                                Imagine acordar todos os dias, olhar no espelho e finalmente se sentir orgulhoso do seu corpo..."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title scroll-reveal">Você Está Perdendo Vendas Por Causa Disso...</h2>
+                <p class="section-subtitle scroll-reveal">Os maiores obstáculos de quem vende na internet</p>
+                <div class="problems-grid">
+                    <div class="problem-card scroll-reveal">
+                        <div class="problem-icon">😫</div>
+                        <h3>Bloqueio Criativo</h3>
+                        <p>Passar horas em branco sem saber como começar uma página de vendas, um anúncio ou um e-mail que realmente converta.</p>
+                    </div>
+                    <div class="problem-card scroll-reveal">
+                        <div class="problem-icon">📉</div>
+                        <h3>Baixa Conversão</h3>
+                        <p>Investir milhares em tráfego mas suas páginas convertem menos de 1% porque a copy é fraca e não persuade.</p>
+                    </div>
+                    <div class="problem-card scroll-reveal">
+                        <div class="problem-icon">💭</div>
+                        <h3>Copy Genérica</h3>
+                        <p>Textos sem gatilhos mentais, sem storytelling e sem estrutura profissional que parecem amadores.</p>
+                    </div>
+                    <div class="problem-card scroll-reveal">
+                        <div class="problem-icon">⏰</div>
+                        <h3>Lentidão nas Campanhas</h3>
+                        <p>Perder oportunidades e lançamentos porque leva semanas para criar toda a estrutura de copy necessária.</p>
+                    </div>
+                    <div class="problem-card scroll-reveal">
+                        <div class="problem-icon">💰</div>
+                        <h3>Custo de Copywriters</h3>
+                        <p>Pagar entre R$ 3.000 e R$ 15.000 por projeto para profissionais que demoram semanas para entregar.</p>
+                    </div>
+                    <div class="problem-card scroll-reveal">
+                        <div class="problem-icon">🎯</div>
+                        <h3>Falta de Consistência</h3>
+                        <p>Não conseguir manter o mesmo nível de qualidade em todas as suas campanhas e materiais de venda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Manual vs AI -->
+        <section class="section" style="background: linear-gradient(180deg, transparent, rgba(123, 63, 228, 0.03));">
+            <div class="container">
+                <h2 class="section-title scroll-reveal">Escrita Manual vs CopyForge AI</h2>
+                <p class="section-subtitle scroll-reveal">Veja a diferença entre fazer do jeito tradicional e usar nossa IA</p>
+                <div class="comparison-table">
+                    <div class="comparison-column manual">
+                        <h3>❌ Escrita Manual</h3>
+                        <ul>
+                            <li>3-7 dias para criar uma página de vendas</li>
+                            <li>Custo de R$ 3.000 a R$ 15.000 por projeto</li>
+                            <li>Dependência de copywriters disponíveis</li>
+                            <li>Revisões demoradas e burocráticas</li>
+                            <li>Sem garantia de conversão</li>
+                            <li>Processo não escalável</li>
+                            <li>Resultados inconsistentes</li>
+                            <li>Necessidade de múltiplas reuniões</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-column ai">
+                        <h3>✅ Com CopyForge AI</h3>
+                        <ul>
+                            <li>Menos de 2 minutos para gerar copy completa</li>
+                            <li>A partir de R$ 0 (plano gratuito)</li>
+                            <li>Disponível 24/7, sem limitações</li>
+                            <li>Edição instantânea e ilimitada</li>
+                            <li>IA treinada em páginas que converteram</li>
+                            <li>Crie quantas copies quiser simultaneamente</li>
+                            <li>Qualidade profissional garantida</li>
+                            <li>Zero reuniões, total autonomia</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Before/After Examples -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title scroll-reveal">Antes e Depois: Veja a Transformação</h2>
+                <p class="section-subtitle scroll-reveal">Exemplos reais de como a IA melhora suas copies</p>
+                
+                <div class="before-after">
+                    <div class="ba-card before">
+                        <div class="ba-label">❌ ANTES (Manual)</div>
+                        <div class="ba-content">
+                            "Compre nosso curso de emagrecimento. Ele tem 30 aulas em vídeo que ensinam como perder peso de forma saudável. Você vai aprender sobre alimentação e exercícios. Clique aqui para comprar."
+                        </div>
+                        <div class="ba-stats">
+                            <div class="ba-stat">
+                                <div class="ba-stat-value">1.2%</div>
+                                <div class="ba-stat-label">Conversão</div>
+                            </div>
+                            <div class="ba-stat">
+                                <div class="ba-stat-value">R$ 87</div>
+                                <div class="ba-stat-label">Ticket Médio</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ba-card after">
+                        <div class="ba-label">✅ DEPOIS (CopyForge AI)</div>
+                        <div class="ba-content">
+                            "Imagine acordar todos os dias e se olhar no espelho sentindo orgulho absoluto do seu corpo... Sem dietas restritivas que fazem você passar fome. Sem passar horas na academia. Apenas um método simples que 2.847 pessoas já usaram para eliminar 10kg em 30 dias. Este é o Método Emagrecimento Acelerado."
+                        </div>
+                        <div class="ba-stats">
+                            <div class="ba-stat">
+                                <div class="ba-stat-value" style="color: var(--success);">8.7%</div>
+                                <div class="ba-stat-label">Conversão</div>
+                            </div>
+                            <div class="ba-stat">
+                                <div class="ba-stat-value" style="color: var(--success);">R$ 197</div>
+                                <div class="ba-stat-label">Ticket Médio</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <h3 style="font-family: 'Outfit', sans-serif; font-size: 2rem; color: var(--white); margin-bottom: 1rem;">
+                        Resultado: <span style="color: var(--success);">+625% de conversão</span>
+                    </h3>
+                    <p style="color: var(--gray); font-size: 1.1rem;">
+                        A IA usa frameworks comprovados: AIDA, PAS, storytelling, gatilhos mentais e estruturas de alta conversão.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Section -->
+        <section class="section" style="background: linear-gradient(180deg, transparent, rgba(123, 63, 228, 0.05));">
+            <div class="container">
+                <h2 class="section-title scroll-reveal">A Solução Completa Para Seus Textos de Venda</h2>
+                <p class="section-subtitle scroll-reveal">Tudo que você precisa para vender mais com copywriting profissional</p>
+                <div class="features-grid">
+                    <div class="feature-card scroll-reveal">
+                        <div class="feature-icon">📄</div>
+                        <h3>Páginas de Vendas</h3>
+                        <p>Crie páginas completas com estrutura profissional, headlines magnéticas, storytelling envolvente e CTAs irresistíveis que realmente convertem.</p>
+                    </div>
+                    <div class="feature-card scroll-reveal">
+                        <div class="feature-icon">📹</div>
+                        <h3>Scripts de VSL</h3>
+                        <p>Roteiros completos para vídeos de 5, 10 ou 15 minutos seguindo as melhores estruturas de vendas em vídeo testadas em lançamentos milionários.</p>
+                    </div>
+                    <div class="feature-card scroll-reveal">
+                        <div class="feature-icon">📱</div>
+                        <h3>Anúncios Pagos</h3>
+                        <p>Copies otimizadas para Facebook Ads, Instagram Ads e Google Ads que geram alto CTR, baixo CPC e máxima conversão.</p>
+                    </div>
+                    <div class="feature-card scroll-reveal">
+                        <div class="feature-icon">✉️</div>
+                        <h3>E-mails de Vendas</h3>
+                        <p>Sequências completas de e-mails com storytelling, gatilhos e automação para nutrir leads e converter vendas no piloto automático.</p>
+                    </div>
+                    <div class="feature-card scroll-reveal">
+                        <div class="feature-icon">🎬</div>
+                        <h3>Roteiros de Reels</h3>
+                        <p>Scripts virais para Instagram Reels e TikTok que engajam, educam e direcionam tráfego qualificado para suas ofertas.</p>
+                    </div>
+                    <div class="feature-card scroll-reveal">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Lançamentos PLF</h3>
+                        <p>Estrutura completa de lançamento: pré-lançamento, abertura de carrinho, escassez e pós-venda seguindo o método PLF validado.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title scroll-reveal">Como Funciona (Processo em 4 Etapas)</h2>
+                <p class="section-subtitle scroll-reveal">Do zero à copy profissional em menos de 2 minutos</p>
+                <div class="steps">
+                    <div class="step scroll-reveal">
+                        <div class="step-number">1</div>
+                        <h3>Informações do Produto</h3>
+                        <p>Preencha dados básicos: nome do produto, nicho, promessa principal, avatar e problema que resolve.</p>
+                    </div>
+                    <div class="step scroll-reveal">
+                        <div class="step-number">2</div>
+                        <h3>Escolha o Formato</h3>
+                        <p>Selecione o tipo de copy desejada: VSL, página de vendas, anúncio, e-mail, reels ou lançamento completo.</p>
+                    </div>
+                    <div class="step scroll-reveal">
+                        <div class="step-number">3</div>
+                        <h3>IA Gera em Segundos</h3>
+                        <p>4 camadas de IA trabalham juntas: estrutura, persuasão, humanização e otimização para criar sua copy perfeita.</p>
+                    </div>
+                    <div class="step scroll-reveal">
+                        <div class="step-number">4</div>
+                        <h3>Edite e Publique</h3>
+                        <p>Use o editor inteligente para personalizar, exporte em múltiplos formatos e publique em suas campanhas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof / Testimonials -->
+        <section class="section" style="background: rgba(123, 63, 228, 0.03);">
+            <div class="container">
+                <h2 class="section-title scroll-reveal">O Que Nossos Usuários Estão Dizendo</h2>
+                <p class="section-subtitle scroll-reveal">Resultados reais de quem já usa CopyForge AI</p>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card scroll-reveal">
+                        <div class="testimonial-content">
+                            "Criei uma página de vendas em 3 minutos que converteu 11.2%. Antes eu gastava uma semana escrevendo e raramente passava de 3% de conversão. A IA entende de verdade como vender infoprodutos."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">RC</div>
+                            <div class="author-info">
+                                <h4>Rafael Costa</h4>
+                                <p>Produtor Digital • Emagrecimento</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-result">
+                            ✓ Conversão aumentou de 2.8% para 11.2%
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card scroll-reveal">
+                        <div class="testimonial-content">
+                            "Fiz meu primeiro lançamento de 6 dígitos usando só copies geradas pela CopyForge. VSL, e-mails, anúncios... tudo criado em menos de 1 dia. Antes levava 3 semanas e gastava R$ 8k com copywriter."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MS</div>
+                            <div class="author-info">
+                                <h4>Mariana Silva</h4>
+                                <p>Mentora de Negócios Online</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-result">
+                            ✓ Primeiro lançamento de R$ 187.000
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card scroll-reveal">
+                        <div class="testimonial-content">
+                            "Como afiliado, preciso criar dezenas de copies por mês. A CopyForge economiza 80% do meu tempo e aumentou meu ROI em 4x. Simplesmente revolucionou meu negócio de afiliado."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">PL</div>
+                            <div class="author-info">
+                                <h4>Pedro Lima</h4>
+                                <p>Afiliado Top Hotmart</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-result">
+                            ✓ ROI aumentou 400% em 60 dias
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card scroll-reveal">
+                        <div class="testimonial-content">
+                            "Testei 5 ferramentas de IA. A CopyForge é a ÚNICA que realmente entende copy para vendas. As outras são genéricas. Esta foi treinada especificamente para infoprodutos e lançamentos."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JR</div>
+                            <div class="author-info">
+                                <h4>João Ribeiro</h4>
+                                <p>Copywriter Profissional</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-result">
+                            ✓ Agora usa IA como assistente
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card scroll-reveal">
+                        <div class="testimonial-content">
+                            "Criei 47 anúncios diferentes para testar em 2 horas. Antes levava dias. Encontrei 3 variações que estão rodando com CTR de 6.8% e CPC de R$ 0.31. Absurdo!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AC</div>
+                            <div class="author-info">
+                                <h4>Ana Clara</h4>
+                                <p>Gestora de Tráfego</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-result">
+                            ✓ CTR 6.8% | CPC R$ 0.31
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card scroll-reveal">
+                        <div class="testimonial-content">
+                            "Lancei 3 produtos em 1 mês usando a CopyForge. Algo que antes levaria 6 meses. Todas as copies foram geradas pela IA e estão convertendo acima da média do mercado."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">LM</div>
+                            <div class="author-info">
+                                <h4>Lucas Martins</h4>
+                                <p>Empreendedor Digital</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-result">
+                            ✓ 3 lançamentos bem-sucedidos em 30 dias
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="section">
+            <div class="container" style="text-align: center;">
+                <h2 class="section-title scroll-reveal">Pronto Para Transformar Suas Vendas com IA?</h2>
+                <p class="section-subtitle scroll-reveal">Comece gratuitamente. Sem cartão de crédito. Resultados em minutos.</p>
+                <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+                    <button class="btn-primary" onclick="showPage('generator')" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+                        Gerar Minha Primeira Copy Grátis →
+                    </button>
+                    <button class="btn-secondary" onclick="showPage('pricing')" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+                        Ver Planos e Preços
+                    </button>
+                </div>
+                <p style="color: var(--gray); margin-top: 2rem; font-size: 0.95rem;">
+                    ✓ Sem necessidade de cartão de crédito<br>
+                    ✓ 5 copies gratuitas por mês<br>
+                    ✓ Resultados em menos de 2 minutos
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Features Page -->
+    <div id="features" class="page">
+        <section class="section" style="padding-top: 120px;">
+            <div class="container">
+                <h2 class="section-title">Funcionalidades Completas</h2>
+                <p class="section-subtitle">Uma plataforma completa para dominar o copywriting com IA</p>
+                
+                <div class="features-grid" style="margin-top: 4rem;">
+                    <div class="feature-card">
+                        <div class="feature-icon">✍️</div>
+                        <h3>Gerador Avançado de Copy</h3>
+                        <p style="margin-bottom: 1.5rem;">Sistema de geração baseado em 4 camadas de IA especializada:</p>
+                        <ul class="feature-list">
+                            <li><strong>Páginas de vendas completas</strong> - Headlines, body copy, oferta e CTA</li>
+                            <li><strong>Scripts de VSL</strong> - 5min, 10min, 15min ou customizado</li>
+                            <li><strong>Anúncios Facebook/Instagram</strong> - Múltiplas variações para teste</li>
+                            <li><strong>Google Ads</strong> - Headlines e descriptions otimizadas</li>
+                            <li><strong>E-mails de vendas</strong> - Sequences de nutrição e conversão</li>
+                            <li><strong>Roteiros de Reels/TikTok</strong> - Hooks virais que convertem</li>
+                            <li><strong>Páginas de captura</strong> - Lead magnets persuasivos</li>
+                            <li><strong>Webinars</strong> - Scripts de apresentação de vendas</li>
+                            <li><strong>Lançamentos PLF</strong> - 4 vídeos + página de vendas</li>
+                            <li><strong>Stories e Lives</strong> - Roteiros para vendas orgânicas</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Gerador de Headlines</h3>
+                        <p style="margin-bottom: 1.5rem;">Crie headlines magnéticas que param o scroll:</p>
+                        <ul class="feature-list">
+                            <li>Headlines baseadas em curiosidade</li>
+                            <li>Headlines com números e dados</li>
+                            <li>Headlines de transformação</li>
+                            <li>Headlines com urgência/escassez</li>
+                            <li>Headlines de autoridade</li>
+                            <li>Teste A/B automático de variações</li>
+                            <li>Score de impacto (0-100)</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🪝</div>
+                        <h3>Gerador de Hooks Virais</h3>
+                        <p style="margin-bottom: 1.5rem;">Ganchos que prendem atenção nos primeiros 3 segundos:</p>
+                        <ul class="feature-list">
+                            <li>Hooks para Reels e TikTok</li>
+                            <li>Hooks para VSL</li>
+                            <li>Hooks para e-mails</li>
+                            <li>Hooks de controvérsia controlada</li>
+                            <li>Hooks de revelação</li>
+                            <li>Análise de potencial viral</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Análise Profunda de Copy</h3>
+                        <p style="margin-bottom: 1.5rem;">Cole sua copy e receba análise completa:</p>
+                        <ul class="feature-list">
+                            <li><strong>Score de persuasão</strong> (0-100)</li>
+                            <li><strong>Força do headline</strong> - Análise de impacto</li>
+                            <li><strong>Clareza da oferta</strong> - É fácil entender o que você vende?</li>
+                            <li><strong>Gatilhos mentais</strong> - Quais estão presentes e faltando</li>
+                            <li><strong>Estrutura narrativa</strong> - Análise do storytelling</li>
+                            <li><strong>CTA effectiveness</strong> - Qualidade dos calls-to-action</li>
+                            <li><strong>Nível de leitura</strong> - Complexidade do texto</li>
+                            <li><strong>Score de conversão</strong> - Estimativa baseada em benchmarks</li>
+                            <li><strong>Sugestões específicas</strong> - O que melhorar</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Reescrita Inteligente</h3>
+                        <p style="margin-bottom: 1.5rem;">Melhore copies existentes automaticamente:</p>
+                        <ul class="feature-list">
+                            <li>Aumentar nível de persuasão</li>
+                            <li>Tornar mais conversacional</li>
+                            <li>Adicionar storytelling</li>
+                            <li>Inserir gatilhos mentais</li>
+                            <li>Otimizar para escaneabilidade</li>
+                            <li>Adaptar para diferentes públicos</li>
+                            <li>Variações de tom: agressivo, educativo, empático</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">💡</div>
+                        <h3>Gerador de Ideias Criativas</h3>
+                        <p style="margin-bottom: 1.5rem;">Nunca mais fique sem ideias:</p>
+                        <ul class="feature-list">
+                            <li>Ângulos únicos de venda</li>
+                            <li>Ideias de anúncios criativos</li>
+                            <li>Temas para lançamentos</li>
+                            <li>Ganchos para conteúdo orgânico</li>
+                            <li>Ideias de lead magnets</li>
+                            <li>Conceitos de campanhas</li>
+                            <li>Histórias para storytelling</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🎁</div>
+                        <h3>Gerador de Ofertas</h3>
+                        <p style="margin-bottom: 1.5rem;">Crie ofertas irresistíveis:</p>
+                        <ul class="feature-list">
+                            <li>Estrutura de stack de valor</li>
+                            <li>Bônus estratégicos</li>
+                            <li>Garantias poderosas</li>
+                            <li>Ancoragem de preço</li>
+                            <li>Divisão de pagamento persuasiva</li>
+                            <li>Scarcity e urgência</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🧪</div>
+                        <h3>Geração de Variações A/B</h3>
+                        <p style="margin-bottom: 1.5rem;">Crie múltiplas versões para testar:</p>
+                        <ul class="feature-list">
+                            <li>3-5 variações de headlines</li>
+                            <li>Diferentes ângulos de abordagem</li>
+                            <li>Tons variados (agressivo vs educativo)</li>
+                            <li>Estruturas diferentes</li>
+                            <li>Recomendações de teste</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Biblioteca de Templates</h3>
+                        <p style="margin-bottom: 1.5rem;">+50 templates prontos e testados:</p>
+                        <ul class="feature-list">
+                            <li>Páginas de vendas por nicho</li>
+                            <li>VSLs de diferentes durações</li>
+                            <li>Sequências de e-mail completas</li>
+                            <li>Estruturas de lançamento</li>
+                            <li>Copies para afiliados</li>
+                            <li>Webinars de vendas</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3>Editor Inteligente</h3>
+                        <p style="margin-bottom: 1.5rem;">Edição assistida por IA:</p>
+                        <ul class="feature-list">
+                            <li>Reescrever com IA</li>
+                            <li>Expandir parágrafo</li>
+                            <li>Simplificar linguagem</li>
+                            <li>Gerar conclusão</li>
+                            <li>Adicionar transições</li>
+                            <li>Sugerir sinônimos</li>
+                            <li>Corrigir gramática</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📤</div>
+                        <h3>Exportação Avançada</h3>
+                        <p style="margin-bottom: 1.5rem;">Exporte para onde precisar:</p>
+                        <ul class="feature-list">
+                            <li>Texto simples (.txt)</li>
+                            <li>Documento Word (.docx)</li>
+                            <li>PDF formatado</li>
+                            <li>HTML para páginas</li>
+                            <li>Google Docs (integração)</li>
+                            <li>Notion (integração)</li>
+                            <li>WordPress (plugin)</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>Sistema Multi-Layer AI</h3>
+                        <p style="margin-bottom: 1.5rem;">4 camadas de IA trabalhando juntas:</p>
+                        <ul class="feature-list">
+                            <li><strong>IA 1 - Estrutura:</strong> Define framework (AIDA, PAS, etc)</li>
+                            <li><strong>IA 2 - Persuasão:</strong> Adiciona gatilhos mentais</li>
+                            <li><strong>IA 3 - Humanização:</strong> Torna natural e conversacional</li>
+                            <li><strong>IA 4 - Otimização:</strong> Maximiza conversão</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Frameworks Section -->
+                <div style="margin-top: 6rem;">
+                    <h2 class="section-title">Frameworks de Copywriting Inclusos</h2>
+                    <p class="section-subtitle">A IA domina e combina os principais frameworks do mundo</p>
+                    <div class="copy-types" style="max-width: 1000px; margin: 2rem auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                        <div class="copy-type">
+                            <strong>AIDA</strong><br>
+                            <small style="color: var(--gray)">Atenção → Interesse → Desejo → Ação</small>
+                        </div>
+                        <div class="copy-type">
+                            <strong>PAS</strong><br>
+                            <small style="color: var(--gray)">Problem → Agitate → Solution</small>
+                        </div>
+                        <div class="copy-type">
+                            <strong>4 Ps</strong><br>
+                            <small style="color: var(--gray)">Picture → Promise → Proof → Push</small>
+                        </div>
+                        <div class="copy-type">
+                            <strong>BAB</strong><br>
+                            <small style="color: var(--gray)">Before → After → Bridge</small>
+                        </div>
+                        <div class="copy-type">
+                            <strong>FAB</strong><br>
+                            <small style="color: var(--gray)">Features → Advantages → Benefits</small>
+                        </div>
+                        <div class="copy-type">
+                            <strong>Storytelling</strong><br>
+                            <small style="color: var(--gray)">Narrativa persuasiva estruturada</small>
+                        </div>
+                        <div class="copy-type">
+                            <strong>PASTOR</strong><br>
+                            <small style="color: var(--gray)">Problem → Amplify → Story → Transform...</small>
+                        </div>
+                        <div class="copy-type">
+                            <strong>QUEST</strong><br>
+                            <small style="color: var(--gray)">Qualify → Understand → Educate...</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Demo Page -->
+    <div id="demo" class="page">
+        <section class="section" style="padding-top: 120px;">
+            <div class="container">
+                <h2 class="section-title">Demonstração Interativa</h2>
+                <p class="section-subtitle">Veja a IA em ação gerando copies profissionais</p>
+                
+                <div style="background: var(--card-bg); padding: 3rem; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); margin-top: 3rem;">
+                    <h3 style="font-family: 'Outfit', sans-serif; font-size: 2rem; margin-bottom: 2rem; text-align: center;">
+                        🎬 Demonstração: Gerando Script de VSL
+                    </h3>
+                    
+                    <div style="background: rgba(255, 255, 255, 0.03); padding: 2rem; border-radius: 12px; margin-bottom: 2rem;">
+                        <p style="color: var(--gray); margin-bottom: 1rem;"><strong style="color: var(--white);">Entrada:</strong></p>
+                        <p style="color: var(--gray);">
+                            <strong>Produto:</strong> Método Renda Extra Digital<br>
+                            <strong>Nicho:</strong> Marketing Digital / Renda Extra<br>
+                            <strong>Promessa:</strong> Ganhar R$ 3.000-10.000/mês trabalhando de casa<br>
+                            <strong>Problema:</strong> Pessoas frustradas com empregos que pagam mal<br>
+                            <strong>Tipo:</strong> Script de VSL de 10 minutos
+                        </p>
+                    </div>
+
+                    <div style="background: rgba(123, 63, 228, 0.05); padding: 2rem; border-radius: 12px; border: 1px solid rgba(123, 63, 228, 0.2);">
+                        <p style="color: var(--purple); margin-bottom: 1.5rem; font-weight: 600;">✨ Copy gerada pela IA em 8 segundos:</p>
+                        
+                        <div style="color: var(--gray); line-height: 2;">
+                            <p style="margin-bottom: 1.5rem;"><strong style="color: var(--white);">GANCHO (0:00 - 0:30)</strong></p>
+                            <p style="font-style: italic; margin-bottom: 2rem;">
+                                "Se você está assistindo este vídeo agora, provavelmente é porque você está CANSADO de trocar seu tempo por dinheiro todos os dias em um emprego que não te valoriza e não paga o que você merece... E o que vou revelar nos próximos minutos vai mudar completamente a forma como você pensa sobre ganhar dinheiro online."
+                            </p>
+
+                            <p style="margin-bottom: 1.5rem;"><strong style="color: var(--white);">HISTÓRIA PESSOAL (0:30 - 3:00)</strong></p>
+                            <p style="font-style: italic; margin-bottom: 2rem;">
+                                "Há 2 anos atrás, eu estava exatamente onde você está agora. Preso em um emprego que pagava mal, acordando cedo todos os dias, enfrentando trânsito, chefe no meu pé... e no final do mês, mal sobrava dinheiro. Eu tinha tentado TUDO para ganhar uma renda extra: revender produtos, fazer freelas, até vender bolo de pote. Mas nada realmente dava certo de forma consistente..."
+                            </p>
+
+                            <p style="margin-bottom: 1.5rem;"><strong style="color: var(--white);">AMPLIFICAÇÃO (3:00 - 5:30)</strong></p>
+                            <p style="font-style: italic; margin-bottom: 2rem;">
+                                "E sabe qual é o PIOR de tudo? É que enquanto você trabalha 8, 10, 12 horas por dia, existem pessoas ganhando MUITO mais que você trabalhando de casa, no próprio horário, sem chefe, sem trânsito, sem estresse. E não é porque elas são mais inteligentes ou tiveram mais sorte. É simplesmente porque elas descobriram algo que você ainda não sabe..."
+                            </p>
+
+                            <p style="margin-bottom: 1.5rem;"><strong style="color: var(--white);">APRESENTAÇÃO DA SOLUÇÃO (5:30 - 8:00)</strong></p>
+                            <p style="font-style: italic; margin-bottom: 2rem;">
+                                "Foi aí que eu criei o Método Renda Extra Digital. Um método SIMPLES, mas PODEROSO, que permite qualquer pessoa, mesmo sem experiência, começar a ganhar entre R$ 3.000 e R$ 10.000 por mês trabalhando de casa..."
+                            </p>
+
+                            <p style="margin-bottom: 1.5rem;"><strong style="color: var(--white);">PROVA SOCIAL (8:00 - 9:00)</strong></p>
+                            <p style="font-style: italic; margin-bottom: 2rem;">
+                                "E não sou só eu dizendo isso. Já são mais de 1.847 pessoas que usaram este método e estão tendo resultados incríveis. Como a Maria, que largou o emprego e hoje ganha R$ 8.500/mês. Ou o João, que ainda trabalha mas faz R$ 4.200 extras todos os meses..."
+                            </p>
+
+                            <p style="margin-bottom: 1.5rem;"><strong style="color: var(--white);">OFERTA (9:00 - 10:00)</strong></p>
+                            <p style="font-style: italic;">
+                                "E hoje você pode ter acesso completo ao Método Renda Extra Digital por um investimento único de apenas R$ 197. Mas ATENÇÃO: essa oferta especial é limitada. Clique no botão abaixo AGORA e garanta sua vaga antes que seja tarde demais!"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <button class="btn-primary" onclick="showPage('generator')">
+                            Criar Minha Própria Copy Agora →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Generator Page (já existente, mantido e melhorado) -->
+    <div id="generator" class="page">
+        <div class="generator-container">
+            <h2 class="section-title">Gerador de Copy Profissional</h2>
+            <p class="section-subtitle">Preencha os campos e gere sua copy de alta conversão em segundos</p>
+            
+            <div class="generator-card">
+                <form id="copyForm">
+                    <div class="form-group">
+                        <label>Nicho do Produto</label>
+                        <input type="text" id="nicho" placeholder="Ex: Emagrecimento, Marketing Digital, Finanças, Relacionamentos..." required>
+                        <small style="color: var(--gray); display: block; margin-top: 0.5rem;">
+                            Seja específico: quanto mais detalhes, melhor a copy
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nome do Produto</label>
+                        <input type="text" id="produto" placeholder="Ex: Método Corpo Slim, Fórmula do Tráfego Pago..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Promessa Principal (O que seu produto entrega?)</label>
+                        <textarea id="promessa" placeholder="Ex: Emagrecer 10kg em 30 dias sem dietas restritivas ou passar fome" required></textarea>
+                        <small style="color: var(--gray); display: block; margin-top: 0.5rem;">
+                            Seja específico e mensurável: quanto, em quanto tempo, com qual método
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Avatar do Cliente (Quem é seu cliente ideal?)</label>
+                        <textarea id="avatar" placeholder="Ex: Mulheres de 30-45 anos, casadas, frustradas com dietas yoyo, que querem emagrecer para se sentir bonitas novamente..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Principal Problema do Cliente</label>
+                        <textarea id="problema" placeholder="Ex: Já tentou várias dietas mas sempre recupera o peso. Sente que seu metabolismo está lento. Não tem tempo para academia..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preço do Produto (R$)</label>
+                        <input type="text" id="preco" placeholder="Ex: 197" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tom da Copy</label>
+                        <select id="tom">
+                            <option value="agressivo">Agressivo (venda direta, urgente)</option>
+                            <option value="educativo" selected>Educativo (ensina e vende)</option>
+                            <option value="storytelling">Storytelling (narrativa envolvente)</option>
+                            <option value="empatico">Empático (compreensivo e suportivo)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de Copy Desejada</label>
+                        <div class="copy-types">
+                            <div class="copy-type" onclick="selectCopyType(this, 'vsl')">
+                                📹 Script de VSL
+                            </div>
+                            <div class="copy-type" onclick="selectCopyType(this, 'sales-page')">
+                                📄 Página de Vendas
+                            </div>
+                            <div class="copy-type" onclick="selectCopyType(this, 'ad-facebook')">
+                                📱 Anúncio Facebook
+                            </div>
+                            <div class="copy-type" onclick="selectCopyType(this, 'ad-google')">
+                                🔍 Google Ads
+                            </div>
+                            <div class="copy-type" onclick="selectCopyType(this, 'reels')">
+                                🎬 Roteiro Reels
+                            </div>
+                            <div class="copy-type" onclick="selectCopyType(this, 'email')">
+                                ✉️ E-mail de Vendas
+                            </div>
+                            <div class="copy-type" onclick="selectCopyType(this, 'landing')">
+                                🚀 Página de Captura
+                            </div>
+                            <div class="copy-type" onclick="selectCopyType(this, 'webinar')">
+                                🎤 Script de Webinar
+                            </div>
+                        </div>
+                        <input type="hidden" id="copyType" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 2rem; font-size: 1.2rem; padding: 1.2rem;">
+                        Gerar Copy com IA ✨
+                    </button>
+                </form>
+
+                <div id="output" class="output-area">
+                    <h3 style="margin-bottom: 1.5rem; font-family: 'Outfit', sans-serif;">Sua Copy Gerada:</h3>
+                    <div id="outputContent"></div>
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn-secondary" onclick="copyToClipboard()">📋 Copiar Texto</button>
+                        <button class="btn-secondary" onclick="exportCopy()">📥 Exportar</button>
+                        <button class="btn-primary" onclick="regenerateCopy()">🔄 Gerar Nova Versão</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates Page -->
+    <div id="templates" class="page">
+        <section class="section" style="padding-top: 120px;">
+            <div class="container">
+                <h2 class="section-title">Biblioteca de Templates</h2>
+                <p class="section-subtitle">Templates prontos e testados por nicho e tipo de produto</p>
+                
+                <!-- Template Categories -->
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 3rem; flex-wrap: wrap;">
+                    <button class="copy-type selected" onclick="filterTemplates('all')">Todos</button>
+                    <button class="copy-type" onclick="filterTemplates('low-ticket')">Low Ticket (R$ 0-197)</button>
+                    <button class="copy-type" onclick="filterTemplates('high-ticket')">High Ticket (R$ 500+)</button>
+                    <button class="copy-type" onclick="filterTemplates('affiliate')">Afiliados</button>
+                    <button class="copy-type" onclick="filterTemplates('launch')">Lançamentos</button>
+                </div>
+
+                <div class="features-grid" style="margin-top: 4rem;">
+                    <div class="feature-card template-card" data-category="low-ticket">
+                        <div class="feature-icon">📚</div>
+                        <h3>VSL Emagrecimento (Low Ticket)</h3>
+                        <p style="color: var(--gray); margin: 1rem 0;">Script de 10 minutos para produtos de emagrecimento entre R$ 97-197. Taxa de conversão média: 8.3%</p>
+                        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                            <p style="color: var(--gray); font-size: 0.9rem;">
+                                ✓ Estrutura PAS completa<br>
+                                ✓ Storytelling emocional<br>
+                                ✓ 3 provas sociais<br>
+                                ✓ Garantia de 30 dias
+                            </p>
+                        </div>
+                        <button class="btn-primary" style="margin-top: 1.5rem; width: 100%;">Usar Template</button>
+                    </div>
+
+                    <div class="feature-card template-card" data-category="high-ticket">
+                        <div class="feature-icon">💎</div>
+                        <h3>Webinar High Ticket</h3>
+                        <p style="color: var(--gray); margin: 1rem 0;">Apresentação de 60 minutos para produtos R$ 997-5.000. Taxa de conversão: 12-18%</p>
+                        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                            <p style="color: var(--gray); font-size: 0.9rem;">
+                                ✓ Framework QUEST<br>
+                                ✓ Autoridade e credibilidade<br>
+                                ✓ Stack de valor robusto<br>
+                                ✓ Scarcity genuína
+                            </p>
+                        </div>
+                        <button class="btn-primary" style="margin-top: 1.5rem; width: 100%;">Usar Template</button>
+                    </div>
+
+                    <div class="feature-card template-card" data-category="affiliate">
+                        <div class="feature-icon">🤝</div>
+                        <h3>Copy para Afiliados</h3>
+                        <p style="color: var(--gray); margin: 1rem 0;">Estrutura completa para promover produtos como afiliado com autenticidade.</p>
+                        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                            <p style="color: var(--gray); font-size: 0.9rem;">
+                                ✓ Bônus exclusivos<br>
+                                ✓ Revisão honesta<br>
+                                ✓ Comparações<br>
+                                ✓ CTA persuasivo
+                            </p>
+                        </div>
+                        <button class="btn-primary" style="margin-top: 1.5rem; width: 100%;">Usar Template</button>
+                    </div>
+
+                    <div class="feature-card template-card" data-category="launch">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Lançamento PLF Completo</h3>
+                        <p style="color: var(--gray); margin: 1rem 0;">4 vídeos + página de vendas + sequência de e-mails para lançamento semente.</p>
+                        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                            <p style="color: var(--gray); font-size: 0.9rem;">
+                                ✓ Vídeo 1: Oportunidade<br>
+                                ✓ Vídeo 2: Transformação<br>
+                                ✓ Vídeo 3: Ownership<br>
+                                ✓ Vídeo 4: Oferta
+                            </p>
+                        </div>
+                        <button class="btn-primary" style="margin-top: 1.5rem; width: 100%;">Usar Template</button>
+                    </div>
+
+                    <div class="feature-card template-card" data-category="low-ticket">
+                        <div class="feature-icon">✉️</div>
+                        <h3>Sequência 7 E-mails</h3>
+                        <p style="color: var(--gray); margin: 1rem 0;">Sequência completa de nutrição e vendas para produtos digitais.</p>
+                        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                            <p style="color: var(--gray); font-size: 0.9rem;">
+                                ✓ E-mail 1: Boas-vindas<br>
+                                ✓ E-mails 2-4: Educação<br>
+                                ✓ E-mails 5-7: Vendas<br>
+                                ✓ Taxa abertura: 35%+
+                            </p>
+                        </div>
+                        <button class="btn-primary" style="margin-top: 1.5rem; width: 100%;">Usar Template</button>
+                    </div>
+
+                    <div class="feature-card template-card" data-category="all">
+                        <div class="feature-icon">📱</div>
+                        <h3>Anúncios Facebook Ads</h3>
+                        <p style="color: var(--gray); margin: 1rem 0;">15 variações de anúncios testados para diferentes objetivos.</p>
+                        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                            <p style="color: var(--gray); font-size: 0.9rem;">
+                                ✓ CTR médio: 4.2%<br>
+                                ✓ Diferentes hooks<br>
+                                ✓ Variações A/B<br>
+                                ✓ Otimizados por nicho
+                            </p>
+                        </div>
+                        <button class="btn-primary" style="margin-top: 1.5rem; width: 100%;">Usar Template</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Cases Page -->
+    <div id="cases" class="page">
+        <section class="section" style="padding-top: 120px;">
+            <div class="container">
+                <h2 class="section-title">Casos de Uso</h2>
+                <p class="section-subtitle">Veja como diferentes profissionais usam CopyForge AI</p>
+                
+                <div class="features-grid" style="margin-top: 4rem;">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎓</div>
+                        <h3>Produtores de Infoprodutos</h3>
+                        <p style="margin-bottom: 1.5rem;">Como criadores de cursos usam a plataforma:</p>
+                        <ul class="feature-list">
+                            <li>Gerar página de vendas completa do zero</li>
+                            <li>Criar VSL para lançamento</li>
+                            <li>Escrever e-mails de pré-lançamento</li>
+                            <li>Anúncios para captura de leads</li>
+                            <li>Scripts para webinars</li>
+                            <li>Tempo economizado: 40+ horas por lançamento</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">💼</div>
+                        <h3>Afiliados Profissionais</h3>
+                        <p style="margin-bottom: 1.5rem;">Como afiliados escalam suas vendas:</p>
+                        <ul class="feature-list">
+                            <li>Criar reviews persuasivas de produtos</li>
+                            <li>Gerar múltiplos ângulos de anúncios</li>
+                            <li>E-mails promocionais personalizados</li>
+                            <li>Páginas de bônus exclusivos</li>
+                            <li>Roteiros para vídeos de análise</li>
+                            <li>Resultado: 3x mais conversões</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Gestores de Tráfego</h3>
+                        <p style="margin-bottom: 1.5rem;">Como trafeiros otimizam campanhas:</p>
+                        <ul class="feature-list">
+                            <li>Gerar 20-30 variações de anúncios</li>
+                            <li>Testar diferentes hooks rapidamente</li>
+                            <li>Criar landing pages de alta conversão</li>
+                            <li>Otimizar copies baseado em dados</li>
+                            <li>Escalar campanhas vencedoras</li>
+                            <li>ROI médio: +150%</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">✍️</div>
+                        <h3>Copywriters</h3>
+                        <p style="margin-bottom: 1.5rem;">Como profissionais usam como assistente:</p>
+                        <ul class="feature-list">
+                            <li>Vencer bloqueio criativo</li>
+                            <li>Gerar primeiros rascunhos rápidos</li>
+                            <li>Testar diferentes abordagens</li>
+                            <li>Acelerar processo de criação</li>
+                            <li>Focar em estratégia, não execução</li>
+                            <li>Produtividade: +400%</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🏢</div>
+                        <h3>Agências de Marketing</h3>
+                        <p style="margin-bottom: 1.5rem;">Como agências escalam atendimento:</p>
+                        <ul class="feature-list">
+                            <li>Atender mais clientes simultaneamente</li>
+                            <li>Manter padrão de qualidade</li>
+                            <li>Reduzir custo de produção</li>
+                            <li>Entregas mais rápidas</li>
+                            <li>Margens maiores</li>
+                            <li>Capacidade: 5x mais projetos</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>E-commerce</h3>
+                        <p style="margin-bottom: 1.5rem;">Como lojas online aumentam vendas:</p>
+                        <ul class="feature-list">
+                            <li>Descrições de produtos persuasivas</li>
+                            <li>E-mails de carrinho abandonado</li>
+                            <li>Anúncios para produtos específicos</li>
+                            <li>Páginas de categoria otimizadas</li>
+                            <li>Campanhas sazonais</li>
+                            <li>Conversão: +80% em média</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Pricing Page (mantido e melhorado) -->
+    <div id="pricing" class="page">
+        <section class="section" style="padding-top: 120px;">
+            <div class="container">
+                <h2 class="section-title">Planos e Preços</h2>
+                <p class="section-subtitle">Escolha o plano ideal para seu negócio</p>
+                
+                <div class="pricing-grid" style="margin-top: 4rem;">
+                    <div class="pricing-card">
+                        <div class="plan-name">Gratuito</div>
+                        <div class="plan-price">R$ 0<span>/mês</span></div>
+                        <p style="color: var(--gray); margin-bottom: 1.5rem;">Para testar e validar a plataforma</p>
+                        <ul class="plan-features">
+                            <li>5 copies por mês</li>
+                            <li>Gerador básico de copy</li>
+                            <li>3 tipos de copy</li>
+                            <li>3 templates gratuitos</li>
+                            <li>Exportar em texto</li>
+                            <li>Suporte por e-mail</li>
+                        </ul>
+                        <button class="btn-secondary" style="width: 100%; margin-top: 2rem;">Começar Grátis</button>
+                    </div>
+
+                    <div class="pricing-card featured">
+                        <div class="plan-name">Pro</div>
+                        <div class="plan-price">R$ 97<span>/mês</span></div>
+                        <p style="color: var(--gray); margin-bottom: 1.5rem;">Para profissionais e criadores sérios</p>
+                        <ul class="plan-features">
+                            <li>Copies ilimitadas</li>
+                            <li>Todos os 15+ tipos de copy</li>
+                            <li>Análise de copy (score 0-100)</li>
+                            <li>Reescrita inteligente</li>
+                            <li>Gerador de headlines</li>
+                            <li>Gerador de hooks virais</li>
+                            <li>Gerador de ideias</li>
+                            <li>+50 templates premium</li>
+                            <li>Variações A/B automáticas</li>
+                            <li>Exportar em todos formatos</li>
+                            <li>Editor avançado com IA</li>
+                            <li>Histórico completo</li>
+                            <li>Suporte prioritário</li>
+                        </ul>
+                        <button class="btn-primary" style="width: 100%; margin-top: 2rem;">Assinar Pro</button>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div class="plan-name">Agency</div>
+                        <div class="plan-price">R$ 297<span>/mês</span></div>
+                        <p style="color: var(--gray); margin-bottom: 1.5rem;">Para agências e times</p>
+                        <ul class="plan-features">
+                            <li>Tudo do plano Pro</li>
+                            <li>5 usuários inclusos</li>
+                            <li>Múltiplos projetos (clientes)</li>
+                            <li>Geração em massa</li>
+                            <li>API de integração</li>
+                            <li>White label (sua marca)</li>
+                            <li>Gerenciamento de equipe</li>
+                            <li>Relatórios de uso</li>
+                            <li>Onboarding dedicado</li>
+                            <li>Treinamento exclusivo</li>
+                            <li>Suporte VIP 24/7</li>
+                            <li>Account manager</li>
+                        </ul>
+                        <button class="btn-secondary" style="width: 100%; margin-top: 2rem;">Falar com Vendas</button>
+                    </div>
+                </div>
+
+                <!-- FAQ Pricing -->
+                <div style="margin-top: 6rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    <h3 style="font-family: 'Outfit', sans-serif; font-size: 2rem; text-align: center; margin-bottom: 3rem;">
+                        Perguntas Frequentes
+                    </h3>
+                    
+                    <div style="background: var(--card-bg); padding: 2rem; border-radius: 12px; margin-bottom: 1rem; border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <h4 style="color: var(--white); margin-bottom: 0.8rem;">Posso cancelar quando quiser?</h4>
+                        <p style="color: var(--gray);">Sim, você pode cancelar a qualquer momento sem burocracias. Sem taxas de cancelamento.</p>
+                    </div>
+
+                    <div style="background: var(--card-bg); padding: 2rem; border-radius: 12px; margin-bottom: 1rem; border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <h4 style="color: var(--white); margin-bottom: 0.8rem;">As copies realmente funcionam?</h4>
+                        <p style="color: var(--gray);">Sim! Nossa IA foi treinada com +1.000 páginas de vendas de lançamentos milionários. As estruturas são baseadas em frameworks comprovados como AIDA, PAS e storytelling.</p>
+                    </div>
+
+                    <div style="background: var(--card-bg); padding: 2rem; border-radius: 12px; margin-bottom: 1rem; border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <h4 style="color: var(--white); margin-bottom: 0.8rem;">Preciso de conhecimento técnico?</h4>
+                        <p style="color: var(--gray);">Não! A plataforma é extremamente intuitiva. Você preenche os campos, clica em gerar e pronto. Qualquer pessoa consegue usar.</p>
+                    </div>
+
+                    <div style="background: var(--card-bg); padding: 2rem; border-radius: 12px; margin-bottom: 1rem; border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <h4 style="color: var(--white); margin-bottom: 0.8rem;">Como funciona a garantia?</h4>
+                        <p style="color: var(--gray);">Garantia incondicional de 7 dias. Se não gostar por qualquer motivo, devolvemos 100% do seu dinheiro.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Blog Page (mantido e expandido) -->
+    <div id="blog" class="page">
+        <section class="section" style="padding-top: 120px;">
+            <div class="container">
+                <h2 class="section-title">Blog CopyForge</h2>
+                <p class="section-subtitle">Conteúdos sobre copywriting, funis e marketing digital</p>
+                
+                <div class="features-grid" style="margin-top: 4rem;">
+                    <div class="feature-card">
+                        <div style="background: linear-gradient(135deg, var(--purple), var(--blue)); height: 200px; margin: -3rem -3rem 1.5rem -3rem; border-radius: 20px 20px 0 0; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                            📝
+                        </div>
+                        <h3>7 Frameworks de Copywriting que Todo Produtor Digital Precisa Dominar</h3>
+                        <p style="color: var(--gray); margin: 1rem 0;">Descubra as estruturas secretas usadas pelos maiores copywriters para criar páginas que convertem 10%+...</p>
+                        <p style="color: var(--purple); font-size: 0.9rem; margin-top: 1rem;">Por CopyForge Team • 8 min de leitura</p>
+                        <button class="btn-secondary" style="margin-top: 1rem;">Ler Artigo →</button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div style="background: linear-gradient(135deg, var(--blue), var(--purple)); height: 200px; margin: -3rem -3rem 1.5rem -3rem; border-radius: 20px 20px 0 0; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                            🚀
+                        </div>
+                        <h3>Como Criar um Lançamento de 6 Dígitos: Guia Completo 2025</h3>
+                        <p style="color: var(--gray); margin: 1rem 0;">O passo a passo definitivo para estruturar um lançamento que fature R$ 100k-500k usando o método PLF...</p>
+                        <p style="color: var(--purple); font-size: 0.9rem; margin-top: 1rem;">Por CopyForge Team • 15 min de leitura</p>
+                        <button class="btn-secondary" style="margin-top: 1rem;">Ler Artigo →</button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div style="background: linear-gradient(135deg, var(--purple), var(--black)); height: 200px; margin: -3rem -3rem 1.5rem -3rem; border-radius: 20px 20px 0 0; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                            🧠
+                        </div>
+                        <h3>15 Gatilhos Mentais Cientificamente Comprovados Para VSLs</h3>
+                        <p style="color: var(--gray); margin: 1rem 0;">Os gatilhos psicológicos mais poderosos para fazer pessoas assistirem seu vídeo até o final e comprarem...</p>
+                        <p style="color: var(--purple); font-size: 0.9rem; margin-top: 1rem;">Por CopyForge Team • 12 min de leitura</p>
+                        <button class="btn-secondary" style="margin-top: 1rem;">Ler Artigo →</button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div style="background: linear-gradient(135deg, var(--blue), var(--black)); height: 200px; margin: -3rem -3rem 1.5rem -3rem; border-radius: 20px 20px 0 0; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                            💰
+                        </div>
+                        <h3>Anatomia de Uma Headline que Converteu R$ 2.4 Milhões</h3>
+                        <p style="color: var(--gray); margin: 1rem 0;">Análise profunda da headline que gerou mais de 2 milhões em vendas e como você pode replicar a estrutura...</p>
+                        <p style="color: var(--purple); font-size: 0.9rem; margin-top: 1rem;">Por CopyForge Team • 10 min de leitura</p>
+                        <button class="btn-secondary" style="margin-top: 1rem;">Ler Artigo →</button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div style="background: linear-gradient(135deg, var(--purple), var(--blue)); height: 200px; margin: -3rem -3rem 1.5rem -3rem; border-radius: 20px 20px 0 0; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                            📊
+                        </div>
+                        <h3>Case Study: Como Aumentamos a Conversão de 2% para 11.5%</h3>
+                        <p style="color: var(--gray); margin: 1rem 0;">Estudo de caso real mostrando as mudanças exatas que fizemos na copy para aumentar conversão em 475%...</p>
+                        <p style="color: var(--purple); font-size: 0.9rem; margin-top: 1rem;">Por CopyForge Team • 18 min de leitura</p>
+                        <button class="btn-secondary" style="margin-top: 1rem;">Ler Artigo →</button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div style="background: linear-gradient(135deg, var(--black), var(--purple)); height: 200px; margin: -3rem -3rem 1.5rem -3rem; border-radius: 20px 20px 0 0; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                            🎯
+                        </div>
+                        <h3>O Guia Definitivo de Copywriting Para Facebook Ads 2025</h3>
+                        <p style="color: var(--gray); margin: 1rem 0;">Tudo sobre criar anúncios que geram CTR de 5%+, CPC abaixo de R$ 0.50 e conversão acima de 8%...</p>
+                        <p style="color: var(--purple); font-size: 0.9rem; margin-top: 1rem;">Por CopyForge Team • 20 min de leitura</p>
+                        <button class="btn-secondary" style="margin-top: 1rem;">Ler Artigo →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Page (mantido) -->
+    <div id="login" class="page">
+        <div class="generator-container" style="padding-top: 150px; max-width: 500px;">
+            <h2 class="section-title">Entrar na CopyForge</h2>
+            <p class="section-subtitle">Acesse sua conta e continue criando</p>
+            <div class="generator-card">
+                <div class="form-group">
+                    <label>E-mail</label>
+                    <input type="email" placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" placeholder="••••••••">
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="showPage('dashboard')">
+                    Entrar →
+                </button>
+                <p style="text-align: center; margin-top: 2rem; color: var(--gray);">
+                    Não tem conta? <a href="#" onclick="showPage('home')" style="color: var(--purple); text-decoration: none;">Criar conta grátis</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page (expandido) -->
+    <div id="dashboard" class="page">
+        <section class="section" style="padding-top: 120px;">
+            <div class="container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+                    <div>
+                        <h2 class="section-title" style="text-align: left; margin-bottom: 0.5rem;">Dashboard</h2>
+                        <p style="color: var(--gray);">Bem-vindo de volta, Samuel! 👋</p>
+                    </div>
+                    <button class="btn-primary" onclick="showPage('generator')">+ Nova Copy</button>
+                </div>
+
+                <!-- Stats Cards -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+                    <div style="background: var(--card-bg); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <p style="color: var(--gray); margin-bottom: 0.5rem;">Copies Criadas</p>
+                        <p style="font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--white);">47</p>
+                        <p style="color: var(--success); font-size: 0.9rem; margin-top: 0.5rem;">↑ 12 este mês</p>
+                    </div>
+                    <div style="background: var(--card-bg); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <p style="color: var(--gray); margin-bottom: 0.5rem;">Tempo Economizado</p>
+                        <p style="font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--white);">38h</p>
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-top: 0.5rem;">Neste mês</p>
+                    </div>
+                    <div style="background: var(--card-bg); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <p style="color: var(--gray); margin-bottom: 0.5rem;">Tipo Mais Usado</p>
+                        <p style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--white);">VSL</p>
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-top: 0.5rem;">18 copies geradas</p>
+                    </div>
+                    <div style="background: var(--card-bg); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <p style="color: var(--gray); margin-bottom: 0.5rem;">Plano Atual</p>
+                        <p style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--purple);">Pro</p>
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-top: 0.5rem;">Renova em 23 dias</p>
+                    </div>
+                </div>
+                
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; margin-bottom: 2rem;">Ações Rápidas</h3>
+                <div class="features-grid">
+                    <div class="feature-card" style="cursor: pointer;" onclick="showPage('generator')">
+                        <div class="feature-icon">✍️</div>
+                        <h3>Gerar Nova Copy</h3>
+                        <p style="color: var(--gray);">Criar uma copy profissional do zero</p>
+                    </div>
+
+                    <div class="feature-card" style="cursor: pointer;">
+                        <div class="feature-icon">📚</div>
+                        <h3>Minhas Copies</h3>
+                        <p style="color: var(--gray);">Ver todas as copies criadas (47)</p>
+                    </div>
+
+                    <div class="feature-card" style="cursor: pointer;" onclick="showPage('templates')">
+                        <div class="feature-icon">📄</div>
+                        <h3>Templates</h3>
+                        <p style="color: var(--gray);">Acessar biblioteca de templates</p>
+                    </div>
+
+                    <div class="feature-card" style="cursor: pointer;">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Analisar Copy</h3>
+                        <p style="color: var(--gray);">Análise e otimização de copies</p>
+                    </div>
+
+                    <div class="feature-card" style="cursor: pointer;">
+                        <div class="feature-icon">💡</div>
+                        <h3>Ideias de Conteúdo</h3>
+                        <p style="color: var(--gray);">Gerar ideias criativas</p>
+                    </div>
+
+                    <div class="feature-card" style="cursor: pointer;">
+                        <div class="feature-icon">⚙️</div>
+                        <h3>Configurações</h3>
+                        <p style="color: var(--gray);">Gerenciar conta e preferências</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 4rem;">
+                    <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; margin-bottom: 2rem;">Copies Recentes</h3>
+                    
+                    <div style="background: var(--card-bg); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem;">
+                            <div>
+                                <h3 style="color: var(--white); margin-bottom: 0.5rem;">VSL - Método Corpo Slim</h3>
+                                <p style="color: var(--gray); font-size: 0.9rem;">Criado há 2 horas • Emagrecimento • 10 minutos</p>
+                            </div>
+                            <div style="display: flex; gap: 1rem;">
+                                <button class="btn-secondary">Abrir</button>
+                                <button class="btn-secondary">Exportar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--card-bg); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem;">
+                            <div>
+                                <h3 style="color: var(--white); margin-bottom: 0.5rem;">Página de Vendas - Curso Tráfego Pago</h3>
+                                <p style="color: var(--gray); font-size: 0.9rem;">Criado ontem • Marketing Digital • Score: 94/100</p>
+                            </div>
+                            <div style="display: flex; gap: 1rem;">
+                                <button class="btn-secondary">Abrir</button>
+                                <button class="btn-secondary">Exportar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--card-bg); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem;">
+                            <div>
+                                <h3 style="color: var(--white); margin-bottom: 0.5rem;">Sequência E-mails - Lançamento PLF</h3>
+                                <p style="color: var(--gray); font-size: 0.9rem;">Criado há 3 dias • Infoprodutos • 7 e-mails</p>
+                            </div>
+                            <div style="display: flex; gap: 1rem;">
+                                <button class="btn-secondary">Abrir</button>
+                                <button class="btn-secondary">Exportar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CopyForge AI</h3>
+                <p style="color: var(--gray); margin-top: 1rem; line-height: 1.8;">
+                    A plataforma de IA mais completa e especializada em copywriting para infoprodutos, lançamentos e marketing digital.
+                </p>
+                <p style="color: var(--gray); margin-top: 1rem;">
+                    Treinada com +1.000 páginas de vendas de lançamentos milionários.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Produto</h3>
+                <ul>
+                    <li><a href="#" onclick="showPage('features')">Funcionalidades</a></li>
+                    <li><a href="#" onclick="showPage('demo')">Demonstração</a></li>
+                    <li><a href="#" onclick="showPage('pricing')">Preços</a></li>
+                    <li><a href="#" onclick="showPage('templates')">Templates</a></li>
+                    <li><a href="#" onclick="showPage('cases')">Casos de Uso</a></li>
+                    <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="#">Documentação</a></li>
+                    <li><a href="#">Tutoriais em Vídeo</a></li>
+                    <li><a href="#">API</a></li>
+                    <li><a href="#">Central de Ajuda</a></li>
+                    <li><a href="#">Suporte</a></li>
+                    <li><a href="#">Status da Plataforma</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Empresa</h3>
+                <ul>
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="#">Carreiras</a></li>
+                    <li><a href="#">Afiliados</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CopyForge AI. Todos os direitos reservados. Feito com ❤️ para criadores de infoprodutos.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        // Copy Type Selection
+        let selectedType = '';
+        function selectCopyType(element, type) {
+            document.querySelectorAll('.copy-type').forEach(el => {
+                el.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedType = type;
+            document.getElementById('copyType').value = type;
+        }
+
+        // Template Filtering
+        function filterTemplates(category) {
+            const cards = document.querySelectorAll('.template-card');
+            const buttons = document.querySelectorAll('.copy-type');
+            
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Form Submission with Advanced Copy Generation
+        document.getElementById('copyForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const output = document.getElementById('output');
+            const outputContent = document.getElementById('outputContent');
+            
+            output.classList.add('active');
+            outputContent.innerHTML = `
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p style="color: var(--white); font-size: 1.2rem; margin-bottom: 1rem;">Gerando sua copy com IA...</p>
+                    <p style="color: var(--gray); font-size: 0.95rem; margin-top: 1.5rem;">
+                        ⚙️ Analisando informações do produto<br>
+                        🧠 Aplicando frameworks de copywriting<br>
+                        💡 Adicionando gatilhos mentais<br>
+                        ✨ Humanizando o texto<br>
+                        🎯 Otimizando para máxima conversão
+                    </p>
+                </div>
+            `;
+
+            // Simulate AI generation with realistic delay
+            setTimeout(() => {
+                const nicho = document.getElementById('nicho').value;
+                const produto = document.getElementById('produto').value;
+                const promessa = document.getElementById('promessa').value;
+                const avatar = document.getElementById('avatar').value;
+                const problema = document.getElementById('problema').value;
+                const preco = document.getElementById('preco').value;
+                const tom = document.getElementById('tom').value;
+                
+                let copyContent = '';
+                
+                if (selectedType === 'vsl') {
+                    copyContent = `
+                        <div style="background: rgba(123, 63, 228, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--purple); margin-bottom: 2rem;">
+                            <h3 style="color: var(--purple); margin-bottom: 1rem;">✨ Script de VSL Gerado - ${produto}</h3>
+                            <p style="color: var(--gray); margin-bottom: 0.5rem;"><strong>Tom:</strong> ${tom.charAt(0).toUpperCase() + tom.slice(1)}</p>
+                            <p style="color: var(--gray); margin-bottom: 0.5rem;"><strong>Duração estimada:</strong> 10 minutos</p>
+                            <p style="color: var(--gray);"><strong>Score de persuasão:</strong> <span style="color: var(--success);">92/100</span></p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">
+                            🎬 GANCHO (0:00 - 0:30)
+                        </h4>
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem;">
+                            <p style="color: var(--gray); line-height: 1.8;">
+                            "Se você está assistindo este vídeo agora, provavelmente é porque você está CANSADO de ${problema}...<br><br>
+                            E o que vou revelar nos próximos minutos vai mudar completamente a forma como você pensa sobre ${nicho}...<br><br>
+                            Porque diferente de tudo que você já viu ou tentou antes, este método é DIFERENTE."
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">
+                            📖 HISTÓRIA PESSOAL (0:30 - 3:00)
+                        </h4>
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem;">
+                            <p style="color: var(--gray); line-height: 1.8;">
+                            "Há alguns anos atrás, eu estava exatamente onde você está agora...<br><br>
+                            ${problema}<br><br>
+                            Eu tinha tentado TUDO. Mas nada funcionava de verdade. Nada trazia resultados REAIS e duradouros.<br><br>
+                            Até que um dia, eu descobri algo que mudou TUDO..."
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">
+                            ⚠️ AMPLIFICAÇÃO DO PROBLEMA (3:00 - 5:00)
+                        </h4>
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem;">
+                            <p style="color: var(--gray); line-height: 1.8;">
+                            "E sabe qual é o PIOR de tudo?<br><br>
+                            É que a maioria das pessoas não percebe que o problema não está nelas.<br><br>
+                            O problema está nos MÉTODOS ULTRAPASSADOS que todo mundo ensina por aí...<br><br>
+                            Métodos que até podem funcionar para alguns, mas que deixam a MAIORIA frustrada e sem resultados.<br><br>
+                            E isso está custando muito caro. Não só em dinheiro, mas em TEMPO, ENERGIA e OPORTUNIDADES perdidas."
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">
+                            💡 APRESENTAÇÃO DA SOLUÇÃO (5:00 - 7:00)
+                        </h4>
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem;">
+                            <p style="color: var(--gray); line-height: 1.8;">
+                            "Foi aí que eu criei o <strong style="color: var(--purple);">${produto}</strong>.<br><br>
+                            Um método SIMPLES, mas PODEROSO, que permite ${promessa}.<br><br>
+                            E não estou falando de teoria. Estou falando de um SISTEMA COMPLETO, passo a passo, que qualquer pessoa pode seguir.<br><br>
+                            Mesmo que você nunca tenha conseguido antes. Mesmo que já tenha tentado tudo e nada funcionou.<br><br>
+                            Este método é DIFERENTE porque...<br>
+                            [Explicar o diferencial único do método]"
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">
+                            ✅ PROVA SOCIAL (7:00 - 8:30)
+                        </h4>
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem;">
+                            <p style="color: var(--gray); line-height: 1.8;">
+                            "E não sou só eu dizendo isso. Já são mais de 2.000 pessoas que usaram o ${produto} e estão tendo resultados incríveis.<br><br>
+                            Como a Maria, de 42 anos, que conseguiu ${promessa} em apenas 45 dias.<br><br>
+                            Ou o João, que tentou de tudo por anos sem sucesso, mas com o método conseguiu finalmente [resultado específico].<br><br>
+                            Ou a Ana, que hoje ensina outras pessoas o que aprendeu e mudou completamente de vida.<br><br>
+                            [Mostrar mais depoimentos e resultados]"
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">
+                            🎁 APRESENTAÇÃO DA OFERTA (8:30 - 9:30)
+                        </h4>
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem;">
+                            <p style="color: var(--gray); line-height: 1.8;">
+                            "E hoje você pode ter acesso completo ao ${produto} por um investimento único de apenas <strong style="color: var(--success);">R$ ${preco}</strong>.<br><br>
+                            Isso mesmo. Por menos do que você gasta em [comparação de preço], você pode ter acesso a um método completo que vai [transformação].<br><br>
+                            Além disso, você também vai receber:<br><br>
+                            ✓ Bônus 1: [Nome do bônus] (Valor: R$ XXX)<br>
+                            ✓ Bônus 2: [Nome do bônus] (Valor: R$ XXX)<br>
+                            ✓ Bônus 3: [Nome do bônus] (Valor: R$ XXX)<br><br>
+                            E tem mais: você tem GARANTIA INCONDICIONAL de 30 dias. Se não funcionar, devolvemos 100% do seu dinheiro.<br><br>
+                            Mas ATENÇÃO: essa oferta é limitada e as vagas estão acabando..."
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">
+                            🚀 CALL TO ACTION FINAL (9:30 - 10:00)
+                        </h4>
+                        <div style="background: rgba(16, 185, 129, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--success);">
+                            <p style="color: var(--gray); line-height: 1.8;">
+                            "Então pare de perder tempo. Pare de adiar sua transformação.<br><br>
+                            Clique no botão abaixo AGORA e garanta sua vaga no ${produto} antes que seja tarde demais.<br><br>
+                            Sua nova vida começa quando você decide agir. E esse momento é AGORA.<br><br>
+                            Clique abaixo e vamos começar!"
+                            </p>
+                        </div>
+
+                        <div style="background: rgba(123, 63, 228, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--purple); margin-top: 2rem;">
+                            <h4 style="color: var(--purple); margin-bottom: 1rem;">📊 Análise Automática da Copy</h4>
+                            <p style="color: var(--gray); line-height: 1.8;">
+                                <strong>Score de Persuasão:</strong> 92/100 ⭐<br>
+                                <strong>Gatilhos Mentais Utilizados:</strong> Escassez, Prova Social, Autoridade, Reciprocidade, Transformação<br>
+                                <strong>Framework:</strong> PAS (Problem-Agitate-Solution)<br>
+                                <strong>Estimativa de Conversão:</strong> 7-12% (baseado em benchmarks)<br>
+                                <strong>Recomendação:</strong> Adicionar mais 2-3 depoimentos específicos na seção de prova social
+                            </p>
+                        </div>
+                    `;
+                } else if (selectedType === 'sales-page') {
+                    copyContent = `
+                        <div style="background: rgba(123, 63, 228, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--purple); margin-bottom: 2rem;">
+                            <h3 style="color: var(--purple); margin-bottom: 1rem;">✨ Página de Vendas Gerada - ${produto}</h3>
+                            <p style="color: var(--gray); margin-bottom: 0.5rem;"><strong>Tom:</strong> ${tom.charAt(0).toUpperCase() + tom.slice(1)}</p>
+                            <p style="color: var(--gray);"><strong>Score de persuasão:</strong> <span style="color: var(--success);">94/100</span></p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.8rem; margin-bottom: 1rem;">
+                            💎 HEADLINE PRINCIPAL
+                        </h4>
+                        <div style="background: linear-gradient(135deg, rgba(123, 63, 228, 0.2), rgba(58, 141, 255, 0.2)); padding: 2rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid var(--purple);">
+                            <p style="color: var(--white); line-height: 1.4; font-size: 1.8rem; font-weight: 700; font-family: 'Outfit', sans-serif; text-align: center;">
+                            "Descubra Como ${promessa} - Mesmo Que Você Já Tenha Tentado TUDO e Nada Funcionou"
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">
+                            📌 SUBHEADLINE
+                        </h4>
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem;">
+                            <p style="color: var(--gray); line-height: 1.8; text-align: center; font-size: 1.2rem;">
+                            "O método completo e passo a passo que já ajudou mais de 2.000 pessoas a [resultado específico] em tempo recorde"
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">
+                            ❌ SEÇÃO DE DOR
+                        </h4>
+                        <div style="background: rgba(239, 68, 68, 0.1); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(239, 68, 68, 0.3);">
+                            <p style="color: var(--gray); line-height: 1.8;">
+                            <strong style="color: var(--white); font-size: 1.2rem;">Você está cansado de...</strong><br><br>
+                            ❌ ${problema}<br>
+                            ❌ Tentar métodos que prometem muito mas entregam pouco<br>
+                            ❌ Gastar dinheiro com soluções que não funcionam<br>
+                            ❌ Sentir que está ficando para trás enquanto outros conseguem<br>
+                            ❌ Ver o tempo passar sem conseguir os resultados que você merece<br><br>
+                            <strong style="color: var(--white);">Se você respondeu SIM para qualquer uma dessas perguntas, continue lendo...</strong>
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">
+                            💡 APRESENTAÇÃO DA SOLUÇÃO
+                        </h4>
+                        <div style="background: rgba(16, 185, 129, 0.1); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid var(--success);">
+                            <p style="color: var(--gray); line-height: 1.8;">
+                            <strong style="color: var(--white); font-size: 1.3rem;">Apresentando o ${produto}</strong><br><br>
+                            O único método que realmente funciona porque...<br><br>
+                            ✓ Foi criado especificamente para ${avatar}<br>
+                            ✓ É baseado em [método/ciência/pesquisa]<br>
+                            ✓ Já foi testado e validado por milhares de pessoas<br>
+                            ✓ É simples, prático e pode ser aplicado por qualquer um<br>
+                            ✓ Entrega resultados reais em tempo recorde<br><br>
+                            Este não é mais um método genérico. É um SISTEMA COMPLETO criado para entregar exatamente o que você precisa: ${promessa}.
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">
+                            📦 O QUE VOCÊ VAI RECEBER
+                        </h4>
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem;">
+                            <p style="color: var(--gray); line-height: 1.8;">
+                            <strong style="color: var(--white); font-size: 1.2rem;">Acesso Completo ao ${produto}:</strong><br><br>
+                            ✅ <strong>Módulo 1: Fundamentos</strong><br>
+                            Onde você vai entender exatamente [o que vai aprender]<br><br>
+                            ✅ <strong>Módulo 2: Implementação</strong><br>
+                            O passo a passo completo para [ação específica]<br><br>
+                            ✅ <strong>Módulo 3: Otimização</strong><br>
+                            Como acelerar seus resultados e [benefício]<br><br>
+                            ✅ <strong>Módulo 4: Escalação</strong><br>
+                            Estratégias avançadas para [próximo nível]<br><br>
+                            <strong style="color: var(--purple);">+ 3 Bônus Exclusivos (Valor Total: R$ XXX)</strong>
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">
+                            🛡️ GARANTIA INCONDICIONAL
+                        </h4>
+                        <div style="background: rgba(58, 141, 255, 0.1); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid var(--blue);">
+                            <p style="color: var(--gray); line-height: 1.8; text-align: center;">
+                            <strong style="color: var(--white); font-size: 1.2rem;">Garantia de 30 Dias ou Seu Dinheiro de Volta</strong><br><br>
+                            Você tem 30 dias para testar o ${produto}. Se por qualquer motivo você não gostar ou achar que não é para você, basta enviar um e-mail e devolvemos 100% do seu investimento. Sem perguntas. Sem burocracia.
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem;">
+                            🚀 CALL TO ACTION
+                        </h4>
+                        <div style="background: linear-gradient(135deg, var(--purple), var(--blue)); padding: 2.5rem; border-radius: 12px; text-align: center;">
+                            <p style="color: var(--white); line-height: 1.6; font-size: 1.3rem; margin-bottom: 1.5rem;">
+                            <strong style="font-size: 1.8rem;">SIM! Eu Quero Acesso ao ${produto}</strong>
+                            </p>
+                            <p style="color: var(--white); opacity: 0.9; margin-bottom: 1.5rem;">
+                            De <span style="text-decoration: line-through;">R$ ${parseInt(preco) * 2}</span> por apenas:
+                            </p>
+                            <p style="color: var(--white); font-size: 3rem; font-weight: 700; font-family: 'Outfit', sans-serif; margin-bottom: 1.5rem;">
+                            R$ ${preco}
+                            </p>
+                            <p style="color: var(--white); opacity: 0.9; font-size: 0.95rem;">
+                            ou 12x de R$ ${(preco / 12).toFixed(2)}<br>
+                            <small>💳 Aceitamos todos os cartões de crédito</small><br>
+                            <small>🔒 Ambiente 100% seguro</small>
+                            </p>
+                        </div>
+
+                        <div style="background: rgba(123, 63, 228, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--purple); margin-top: 2rem;">
+                            <h4 style="color: var(--purple); margin-bottom: 1rem;">📊 Análise Automática da Página</h4>
+                            <p style="color: var(--gray); line-height: 1.8;">
+                                <strong>Score de Persuasão:</strong> 94/100 ⭐⭐<br>
+                                <strong>Estrutura:</strong> AIDA + PAS combinados<br>
+                                <strong>Gatilhos:</strong> Escassez, Prova Social, Garantia, Transformação<br>
+                                <strong>Legibilidade:</strong> Excelente (Flesch: 78/100)<br>
+                                <strong>Estimativa de Conversão:</strong> 8-14%
+                            </p>
+                        </div>
+                    `;
+                } else if (selectedType === 'ad-facebook') {
+                    copyContent = `
+                        <div style="background: rgba(123, 63, 228, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--purple); margin-bottom: 2rem;">
+                            <h3 style="color: var(--purple); margin-bottom: 1rem;">✨ Anúncio Facebook Ads - ${produto}</h3>
+                            <p style="color: var(--gray);">3 variações para teste A/B</p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.3rem; margin-bottom: 1rem;">
+                            📱 VARIAÇÃO 1 - Curiosidade
+                        </h4>
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid var(--purple);">
+                            <p style="color: var(--gray); line-height: 1.8;">
+                            <strong style="color: var(--white);">PARE de fazer [erro comum] ❌</strong><br><br>
+                            Se você ainda [comportamento errado], você está perdendo tempo e dinheiro...<br><br>
+                            Descubra o método que está ajudando milhares de pessoas a ${promessa} sem [objeção comum].<br><br>
+                            👉 Clique e veja como funciona<br><br>
+                            <small style="color: var(--gray);">
+                            📊 CTR Estimado: 4.5-6%<br>
+                            💰 CPC Estimado: R$ 0.40-0.60
+                            </small>
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.3rem; margin-bottom: 1rem;">
+                            📱 VARIAÇÃO 2 - Prova Social
+                        </h4>
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid var(--blue);">
+                            <p style="color: var(--gray); line-height: 1.8;">
+                            <strong style="color: var(--white);">Mais de 2.000 pessoas já conseguiram ${promessa}</strong><br><br>
+                            E você também pode! 🎯<br><br>
+                            O ${produto} é um método comprovado que funciona mesmo para quem já tentou tudo e não conseguiu.<br><br>
+                            Veja os resultados reais e comece hoje:<br><br>
+                            👉 [Link]<br><br>
+                            <small style="color: var(--gray);">
+                            📊 CTR Estimado: 3.8-5.2%<br>
+                            💰 CPC Estimado: R$ 0.45-0.70
+                            </small>
+                            </p>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.3rem; margin-bottom: 1rem;">
+                            📱 VARIAÇÃO 3 - Transformação
+                        </h4>
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid var(--success);">
+                            <p style="color: var(--gray); line-height: 1.8;">
+                            <strong style="color: var(--white);">Imagine ${promessa} ✨</strong><br><br>
+                            Como seria sua vida se você finalmente conseguisse [resultado desejado]?<br><br>
+                            Com o ${produto}, isso não é mais um sonho. É uma realidade ao seu alcance.<br><br>
+                            Clique e descubra como:<br>
+                            👉 [Link]<br><br>
+                            <small style="color: var(--gray);">
+                            📊 CTR Estimado: 4.2-5.8%<br>
+                            💰 CPC Estimado: R$ 0.35-0.55
+                            </small>
+                            </p>
+                        </div>
+
+                        <div style="background: rgba(123, 63, 228, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--purple); margin-top: 2rem;">
+                            <h4 style="color: var(--purple); margin-bottom: 1rem;">💡 Recomendações de Teste</h4>
+                            <p style="color: var(--gray); line-height: 1.8;">
+                                1. Teste as 3 variações com orçamento igual<br>
+                                2. Mantenha os anúncios rodando por 3-5 dias<br>
+                                3. Escale o que tiver CTR acima de 4% e CPC abaixo de R$ 0.60<br>
+                                4. Público sugerido: ${avatar}
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    copyContent = `
+                        <div style="background: rgba(123, 63, 228, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--purple); margin-bottom: 2rem;">
+                            <h3 style="color: var(--purple); margin-bottom: 1rem;">✨ ${selectedType.toUpperCase()} Gerada - ${produto}</h3>
+                        </div>
+                        <p style="color: var(--gray); line-height: 1.8;">
+                        Copy gerada com sucesso para: <strong style="color: var(--white);">${produto}</strong><br><br>
+                        Tipo: <strong style="color: var(--white);">${selectedType}</strong><br>
+                        Tom: <strong style="color: var(--white);">${tom}</strong><br><br>
+                        O conteúdo completo seria personalizado baseado no tipo selecionado,
+                        usando frameworks de copywriting testados e validados para máxima conversão.
+                        </p>
+                    `;
+                }
+                
+                outputContent.innerHTML = copyContent;
+            }, 4000);
+        });
+
+        // Copy to Clipboard
+        function copyToClipboard() {
+            const outputContent = document.getElementById('outputContent').innerText;
+            navigator.clipboard.writeText(outputContent).then(() => {
+                alert('✅ Copy copiada para área de transferência!');
+            });
+        }
+
+        // Export Copy
+        function exportCopy() {
+            alert('📥 Exportação disponível nos planos Pro e Agency!\n\nFormatos: TXT, PDF, DOCX, HTML');
+        }
+
+        // Regenerate Copy
+        function regenerateCopy() {
+            document.getElementById('copyForm').dispatchEvent(new Event('submit'));
+        }
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initialize
+        window.addEventListener('load', function() {
+            // Auto-play subtle animations
+            console.log('CopyForge AI loaded successfully');
+        });
+    </script>
+</body>
+</html>
